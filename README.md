@@ -92,7 +92,7 @@ Crates:
 
 ## Licences and notices
 
-- Helmdeck's own code: MIT OR Apache-2.0.
+- Helmdeck's own code: proprietary, all rights reserved (see `LICENSE`).
 - `crates/helmdeck-proto/vendor/` holds the unmodified `.proto` files from the Star
   Citizen SDK (tag `sc-5.0.0`), with their `LICENSE` and `NOTICE`. They are covered by the
   Star Citizen Developer Terms and Licence: free, non-commercial use for Star Citizen

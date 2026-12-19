@@ -3,6 +3,7 @@ name = "xtask"
 version.workspace = true
 edition.workspace = true
 publish = false
+license-file.workspace = true
 
 [dependencies]
 serde_json.workspace = true
