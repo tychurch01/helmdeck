@@ -1,5 +1,5 @@
 //! Connection to the game's telemetry service: streams state, lists and triggers actions.
-use crate::map::map_frame;
+use crate::map::Mapper;
 use helmdeck_proto::v1 as pb;
 use helmdeck_shared::catalog;
 use helmdeck_shared::protocol::{ActionInfo, LinkStatus, TriggerOutcome};
@@ -231,6 +231,7 @@ async fn session(
 
     let mut refresh = tokio::time::interval(ACTION_REFRESH);
     refresh.tick().await;
+    let mut mapper = Mapper::default();
     loop {
         tokio::select! {
             msg = stream.message() => match msg {
@@ -239,7 +240,7 @@ async fn session(
                         use pb::game_event::GameEventType as T;
                         matches!(T::try_from(ev.r#type), Ok(T::ActorEnterSeat | T::ActorLeaveSeat))
                     }));
-                    let s = map_frame(&frame);
+                    let s = mapper.map(&frame);
                     inner.state.send_if_modified(|cur| {
                         let changed = *cur != s;
                         *cur = s;

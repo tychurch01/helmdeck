@@ -56,6 +56,40 @@ pub struct Quantum {
     pub destination: Option<String>,
 }
 
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Seat {
+    Pilot,
+    Gunner,
+    Crew,
+}
+
+/// Operator mode of the seat the player sits in.
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum OpMode {
+    Inactive,
+    Flight,
+    Combat,
+    Turret,
+    Missile,
+    Scanning,
+    Mining,
+    QuantumNav,
+    Refuel,
+    Salvage,
+}
+
+/// The contract the player tracks, as the HUD shows it.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq, Default)]
+pub struct Mission {
+    pub title: String,
+    pub giver: String,
+    pub objective: Option<String>,
+    pub done: u32,
+    pub total: u32,
+    /// Deadline, UTC milliseconds since the Unix epoch.
+    pub ends_at_ms: Option<i64>,
+}
+
 /// IFCS-style fields are `Some(active)` when the setting is available, `None` otherwise.
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
 pub struct ShipState {
@@ -94,4 +128,8 @@ pub struct ShipState {
     pub quantum: Option<Quantum>,
     pub gimbals_locked: Option<bool>,
     pub staggered_fire: Option<bool>,
+    pub on_foot: bool,
+    pub seat: Option<Seat>,
+    pub op_mode: Option<OpMode>,
+    pub mission: Option<Mission>,
 }

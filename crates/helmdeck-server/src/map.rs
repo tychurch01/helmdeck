@@ -30,6 +30,10 @@ pub fn map_frame(f: &pb::TelemetryStreamResponse) -> ShipState {
         s.menu_open = g.menu_open;
     }
 
+    if let Some(a) = f.actor.as_ref().and_then(|a| a.state.as_ref()) {
+        map_actor(&mut s, a);
+    }
+
     if let Some(w) = &f.weapons
         && let Some(ws) = &w.settings {
             s.gimbals_locked = Some(ws.gimbals_locked);
@@ -133,4 +137,66 @@ pub fn map_frame(f: &pb::TelemetryStreamResponse) -> ShipState {
     }
 
     s
+}
+
+fn map_actor(s: &mut ShipState, a: &pb::ActorState) {
+    use pb::{ActorCrewRole as R, ActorLocomotionState as L, ActorOperatorMode as M};
+    s.on_foot = matches!(L::try_from(a.locomotion), Ok(L::OnFoot | L::Eva));
+    s.seat = match R::try_from(a.crew_role).ok() {
+        Some(R::Pilot) => Some(Seat::Pilot),
+        Some(R::Gunner) => Some(Seat::Gunner),
+        Some(R::Crew) => Some(Seat::Crew),
+        _ => None,
+    };
+    s.op_mode = a.operator_mode.and_then(|m| match M::try_from(m).ok()? {
+        M::Inactive => Some(OpMode::Inactive),
+        M::Flight => Some(OpMode::Flight),
+        M::Combat => Some(OpMode::Combat),
+        M::Turret => Some(OpMode::Turret),
+        M::Missile => Some(OpMode::Missile),
+        M::Scanning => Some(OpMode::Scanning),
+        M::Mining => Some(OpMode::Mining),
+        M::QuantumNavigation => Some(OpMode::QuantumNav),
+        M::Refuel => Some(OpMode::Refuel),
+        M::Salvage => Some(OpMode::Salvage),
+        M::Unspecified => None,
+    });
+    s.mission = a.tracked_contract.as_ref().and_then(|c| c.details.as_ref()).map(mission);
+}
+
+fn mission(d: &pb::ContractDetails) -> Mission {
+    Mission {
+        title: d.title.clone(),
+        giver: d.giver_name.clone(),
+        objective: d.current_objective.as_ref().map(|o| o.text.clone()),
+        done: d.objectives_completed,
+        total: d.objectives_total,
+        ends_at_ms: d.ends_at_unix_ms,
+    }
+}
+
+/// Stateful mapper: the game sends contract details once per revision, so the last
+/// details seen for the current revision are kept until the revision changes.
+#[derive(Default)]
+pub struct Mapper {
+    contract: Option<(u32, Mission)>,
+}
+
+impl Mapper {
+    pub fn map(&mut self, f: &pb::TelemetryStreamResponse) -> ShipState {
+        let mut s = map_frame(f);
+        let tracked = f.actor.as_ref().and_then(|a| a.state.as_ref()).and_then(|a| a.tracked_contract.as_ref());
+        match tracked {
+            None => self.contract = None,
+            Some(c) => {
+                if let Some(m) = &s.mission {
+                    self.contract = Some((c.revision, m.clone()));
+                } else if self.contract.as_ref().is_some_and(|(rev, _)| *rev != c.revision) {
+                    self.contract = None;
+                }
+                s.mission = self.contract.as_ref().map(|(_, m)| m.clone());
+            }
+        }
+        s
+    }
 }

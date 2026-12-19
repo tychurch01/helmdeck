@@ -168,6 +168,30 @@ pub fn demo_actions() -> Vec<pb::TriggerableAction> {
 pub fn demo_frame() -> pb::TelemetryStreamResponse {
     let on = |a| Some(pb::Availability { enabled: true, active: a });
     pb::TelemetryStreamResponse {
+        actor: Some(pb::ActorFrame {
+            state: Some(pb::ActorState {
+                locomotion: pb::ActorLocomotionState::Seated as i32,
+                crew_role: pb::ActorCrewRole::Pilot as i32,
+                operator_mode: Some(pb::ActorOperatorMode::Flight as i32),
+                tracked_contract: Some(pb::ActorContract {
+                    revision: 1,
+                    details: Some(pb::ContractDetails {
+                        contract_id: "demo".into(),
+                        title: "Covalex Local Delivery".into(),
+                        giver_name: "Covalex Shipping".into(),
+                        current_objective: Some(pb::ContractObjective { text: "Deliver 3/5 boxes to Area18".into() }),
+                        objectives_completed: 2,
+                        objectives_total: 5,
+                        ends_at_unix_ms: std::time::SystemTime::now()
+                            .duration_since(std::time::UNIX_EPOCH)
+                            .ok()
+                            .map(|d| d.as_millis() as i64 + 45 * 60 * 1000),
+                    }),
+                }),
+                ..Default::default()
+            }),
+            ..Default::default()
+        }),
         game: Some(pb::GameFrame { state: pb::GameState::InGame as i32, ..Default::default() }),
         vehicle: Some(pb::VehicleFrame {
             state: Some(pb::VehicleState {
