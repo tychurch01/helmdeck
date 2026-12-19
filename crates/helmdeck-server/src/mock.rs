@@ -154,12 +154,12 @@ impl MockGame {
 
 /// Every ready-made action, plus `v_invoke_ping` marked holdable.
 pub fn demo_actions() -> Vec<pb::TriggerableAction> {
-    helmdeck_shared::catalog::catalog()
-        .iter()
-        .map(|b| pb::TriggerableAction {
-            action_name: b.action.to_string(),
-            category: format!("{:?}", b.tab),
-            holdable: b.hold_ms.is_some(),
+    helmdeck_shared::catalog::all_actions()
+        .into_iter()
+        .map(|(action, category, holdable)| pb::TriggerableAction {
+            action_name: action.to_string(),
+            category: category.to_string(),
+            holdable,
         })
         .collect()
 }

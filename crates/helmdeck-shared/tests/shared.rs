@@ -8,7 +8,8 @@ fn catalog_actions_unique() {
     let mut seen = HashSet::new();
     for b in catalog() {
         assert!(seen.insert(b.action), "duplicate action {}", b.action);
-        assert!(b.action.starts_with("v_"));
+        // Game ids: no spaces; most start with v_, but some (mobiglas, visor_wipe) do not.
+        assert!(!b.action.is_empty() && !b.action.contains(' '));
         assert!(b.hold_ms.unwrap_or(0) <= 10_000);
     }
     assert!(catalog().len() >= 30);

@@ -66,7 +66,7 @@ async fn debounces_repeat_taps() {
 #[tokio::test]
 async fn unknown_action_rejected_locally() {
     let (link, mock) = connected("secret").await;
-    assert_eq!(link.trigger("v_self_destruct").await, TriggerOutcome::UnknownAction);
+    assert_eq!(link.trigger("v_not_offered_by_game").await, TriggerOutcome::UnknownAction);
     assert!(mock.triggered().is_empty());
 }
 
