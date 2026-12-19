@@ -1,0 +1,17 @@
+[package]
+name = "helmdeck-proto"
+description = "Generated client/server types for the Star Citizen telemetry service (vendored CIG protos, see vendor/LICENSE)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "LicenseRef-StarCitizen-Developer-Terms"
+publish = false
+
+[dependencies]
+prost.workspace = true
+tonic = { workspace = true, features = ["codegen", "channel", "server", "router", "transport"] }
+tonic-prost.workspace = true
+
+[build-dependencies]
+tonic-prost-build = { workspace = true }
+protox.workspace = true
