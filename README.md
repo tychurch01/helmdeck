@@ -52,9 +52,24 @@ was picked), try the other addresses Helmdeck lists under it.
 
 - **Header:** link status (tap it for setup help), ship, speed, altitude, hydrogen,
   quantum fuel, hull, shields, quantum drive progress.
-- **Flight / Combat / Power / Systems:** 31 ready-made buttons. A lit LED means the
-  game reports the system as on; a dashed LED means the game reports nothing for it.
-  A greyed-out button means the game doesn't currently allow that action.
+- **Mission strip:** your tracked contract's current objective, progress and time left,
+  with a one-tap mobiGlas button for picking contracts. (The game doesn't let outside
+  tools accept or switch contracts.)
+- **Home:** changes with what you're doing. On foot: mobiGlas, starmap, helmet,
+  flashlight. In a ship: power switches, then mining, salvage, scanning, combat, quantum
+  or landing controls depending on your seat mode and situation, plus seat-mode buttons.
+  Buttons the game doesn't currently offer are hidden.
+- **Pinning:** press and hold any button (on any tab) to pin it to the top of Home;
+  hold again to unpin. Pins are stored on the phone.
+- **Power switches:** Power, Shields, Thrusters and Weapons, lit from real game state.
+  The game only allows on/off for power, not levels.
+- **Drag controls:** speed limit, scan focus, tractor distance and salvage beam spacing.
+  Hold the knob left or right to step down or up (one step every quarter second, with a
+  buzz); the + and - ends send one step.
+- **Flight / Combat / Power / Mining / Salvage / Systems:** ready-made buttons. A lit LED
+  means the game reports the system as on; a dashed LED means the game reports nothing
+  for it. A greyed-out button means the game doesn't currently allow that action.
+- **Safety:** Eject, Emergency Exit, Self Destruct and Jettison need a 1.2 s press-and-hold.
 - **All:** every action the game currently allows, grouped by category.
 - Ping is a hold action, sent with a fixed 1.5 s hold.
 - The phone buzzes on each tap where supported (Android; iOS Safari has no vibration).
@@ -77,9 +92,9 @@ cargo test --workspace
 cargo xtask dist      # builds the phone UI to WASM, then helmdeck.exe with it embedded
 ```
 
-The exe ends up in Cargo's target directory under `release/helmdeck.exe`. This checkout
-sets a short `target-dir` in `.cargo/config.toml` to stay under Windows path limits;
-change it to suit your machine.
+The exe ends up in Cargo's target directory under `release/helmdeck.exe`. On Windows, if
+the build fails with path-length errors, point Cargo at a short folder first, e.g.
+`$env:CARGO_TARGET_DIR = "C:\hd-target"`.
 
 Crates:
 
@@ -92,7 +107,9 @@ Crates:
 
 ## Licences and notices
 
-- Helmdeck's own code: proprietary, all rights reserved (see `LICENSE`).
+- Helmdeck's own code: free to use, share and modify for non-commercial purposes under
+  the Helmdeck Free Use Licence (see `LICENSE`). Copyright stays with tychurch01; selling
+  it or using it commercially needs written permission.
 - `crates/helmdeck-proto/vendor/` holds the unmodified `.proto` files from the Star
   Citizen SDK (tag `sc-5.0.0`), with their `LICENSE` and `NOTICE`. They are covered by the
   Star Citizen Developer Terms and Licence: free, non-commercial use for Star Citizen
@@ -102,5 +119,5 @@ Crates:
 
 ## Support
 
-Support and privacy contact: _add your contact here before sharing this publicly_
-(the Developer Terms require one for tools that connect to the game).
+Support and privacy questions: open an issue at
+https://github.com/tychurch01/helmdeck/issues

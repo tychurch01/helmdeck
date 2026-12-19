@@ -1,14 +1,39 @@
-Copyright (c) 2026 tychurch01. All rights reserved.
+Helmdeck Free Use Licence
 
-Proprietary and confidential.
+Copyright (c) 2026 tychurch01. All rights reserved, except as granted below.
 
-This software and its source code are the exclusive property of the copyright
-holder. No licence is granted to use, copy, modify, merge, publish, distribute,
-sublicense, or sell copies of this software, in whole or in part, without the
-prior written permission of the copyright holder.
+Helmdeck, its source code and its name are owned by the copyright holder. You get the
+permissions below for free. The copyright holder keeps all other rights, including the
+right to offer Helmdeck under different terms.
 
-Third-party components keep their own licences:
-- crates/helmdeck-proto/vendor/ contains files from the Star Citizen SDK,
-  covered by the Star Citizen Developer Terms and Licence (see its LICENSE and
-  NOTICE files in that folder).
-- Rust crates pulled in by Cargo are covered by their respective licences.
+1. Free use. You may download, install, run and use Helmdeck, free of charge, for your
+   own non-commercial purposes.
+
+2. Sharing and changes. You may copy and share Helmdeck, and make and share modified
+   versions, provided that:
+   a. you do it free of charge (no fees, paywalls, advertising, sponsorship, donations
+      tied to access, or paid bundles);
+   b. you keep this licence, the copyright notice and the third-party notices with every
+      copy;
+   c. modified versions are clearly marked as changed and are not presented as the
+      original Helmdeck or as made or endorsed by the copyright holder.
+
+3. No commercial use. You may not sell Helmdeck or modified versions, or use them in any
+   commercial product or service, without the copyright holder's prior written
+   permission.
+
+4. Name. These terms grant no right to use the name "Helmdeck" for your own product,
+   other than to say truthfully that your version is based on it.
+
+5. Third-party material keeps its own terms. In particular,
+   crates/helmdeck-proto/vendor/ contains files from the Star Citizen SDK, covered by
+   the Star Citizen Developer Terms and Licence (see the LICENSE and NOTICE files in that
+   folder). Rust crates fetched by Cargo are covered by their own licences.
+
+6. No warranty. Helmdeck is provided "as is", without warranty of any kind. The copyright
+   holder is not liable for any claim, damage or other liability arising from its use.
+
+7. Ending. These permissions end automatically for anyone who breaks these terms.
+
+Helmdeck is unofficial and independent. It is neither endorsed nor supported by Roberts
+Space Industries or Cloud Imperium Games.
