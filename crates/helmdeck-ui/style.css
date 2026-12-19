@@ -60,3 +60,4 @@ footer { padding: 6px 12px 10px; color: #4f5f71; font-size: 10px; text-align: ce
 .help pre { white-space: pre-wrap; background: var(--bg); padding: 8px; border-radius: 8px; color: var(--text); font-size: 12px; }
 .help code { color: var(--text); }
 .small { font-size: 12px; }
+.alert { background: #2b1a1a; border: 1px solid var(--bad); color: #ffd6d6 !important; padding: 10px; border-radius: 10px; font-size: 13px; }

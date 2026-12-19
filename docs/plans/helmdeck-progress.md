@@ -23,7 +23,7 @@ Final: Ruling: no "allow this phone? y/n" console prompt — single-use + rotati
 Final: Ruling: unauthenticated non-browser clients (no Origin header) still allowed — phones' browsers always send Origin; scripts are bounded by the global miss limit — cost if wrong: none beyond C1 bound.
 Final: Ruling: plaintext passphrase in %APPDATA% kept (reviewer declined) — DPAPI needs Windows FFI, against the pure-Rust rule — cost if wrong: local malware can read it.
 Final: minor (deferred): M1 status flickers to Connecting on each retry; clear() resends empty state
-Final: minor (deferred): M2 "Game not running" should say "Game not reachable (running? telemetry enabled?)"
+Final: fixed after release: M2 — pill now says "Game not reachable"; help panel and PC window explain user.cfg and the restart (user hit this with no user.cfg)
 Final: minor (deferred): M3 ActionsDisabled may show in menus/on foot if the game returns an empty list
 Final: minor (deferred): M4 no auth timeout / connection cap / small max message size on unauthenticated sockets
 Final: minor (deferred): M5 (partly fixed: save errors now logged, token list read under lock)

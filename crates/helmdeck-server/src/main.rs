@@ -159,6 +159,13 @@ async fn main() {
         loop {
             let s = *st.borrow_and_update();
             println!("Game link: {s:?}");
+            if s == helmdeck_shared::protocol::LinkStatus::GameNotReachable {
+                println!("  Can't reach the game at its telemetry port. Is Star Citizen running, and does user.cfg");
+                println!("  in the game folder (e.g. ...\\StarCitizen\\LIVE) contain:");
+                println!("    server.game.telemetry.enabled = 1");
+                println!("    server.game.telemetry.trigger.actions.enabled = 1");
+                println!("  Restart the game after editing user.cfg.");
+            }
             if st.changed().await.is_err() {
                 break;
             }

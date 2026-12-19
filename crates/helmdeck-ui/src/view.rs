@@ -31,7 +31,7 @@ fn status_text(ui: Ui) -> (&'static str, &'static str) {
         None | Some(LinkStatus::Connecting) => ("Connecting…", "warn"),
         Some(LinkStatus::Connected) => ("Live", "ok"),
         Some(LinkStatus::ActionsDisabled) => ("Actions off", "warn"),
-        Some(LinkStatus::GameNotReachable) => ("Game not running", "bad"),
+        Some(LinkStatus::GameNotReachable) => ("Game not reachable", "bad"),
         Some(LinkStatus::BadPassphrase) => ("Wrong passphrase", "bad"),
         Some(LinkStatus::TelemetryUnavailable) => ("Telemetry off", "bad"),
     }
@@ -208,6 +208,15 @@ fn help(ui: Ui) -> impl IntoView {
     view! {
         <div class="overlay" on:click=move |_| ui.help.set(false)>
             <div class="card help" on:click=|e| e.stop_propagation()>
+                {move || (ui.online.get() && ui.link.get() == Some(LinkStatus::GameNotReachable)).then(|| view! {
+                    <p class="alert">
+                        "Helmdeck can't reach the game. Is Star Citizen running, and does "
+                        <code>"user.cfg"</code>
+                        " contain the two telemetry lines below? The game only reads "
+                        <code>"user.cfg"</code>
+                        " at startup, so restart it after editing."
+                    </p>
+                })}
                 <h2>"Setup"</h2>
                 <ol>
                     <li>"In your Star Citizen install folder, add to " <code>"user.cfg"</code> ":"
