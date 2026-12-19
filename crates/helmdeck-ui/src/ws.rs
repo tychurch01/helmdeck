@@ -28,6 +28,22 @@ pub fn set_token(t: Option<&str>) {
     }
 }
 
+const PINS_KEY: &str = "helmdeck.pins";
+
+/// Actions the user pinned to Home, stored on this phone only.
+pub fn pins() -> Vec<String> {
+    storage()
+        .and_then(|s| s.get_item(PINS_KEY).ok().flatten())
+        .and_then(|j| serde_json::from_str(&j).ok())
+        .unwrap_or_default()
+}
+
+pub fn set_pins(pins: &[String]) {
+    if let (Some(s), Ok(j)) = (storage(), serde_json::to_string(pins)) {
+        let _ = s.set_item(PINS_KEY, &j);
+    }
+}
+
 pub fn send(msg: &ClientMsg) {
     let Ok(text) = serde_json::to_string(msg) else { return };
     SOCKET.with(|s| {
@@ -89,9 +105,13 @@ fn schedule_reconnect(on_msg: Rc<dyn Fn(ServerMsg)>, on_open_change: Rc<dyn Fn(b
 
 /// Short buzz where supported (Android); silently skipped elsewhere (iOS).
 pub fn buzz() {
+    buzz_ms(15);
+}
+
+pub fn buzz_ms(ms: u32) {
     let Some(w) = web_sys::window() else { return };
     let nav = w.navigator();
     if js_sys::Reflect::has(&nav, &JsValue::from_str("vibrate")).unwrap_or(false) {
-        let _ = nav.vibrate_with_duration(15);
+        let _ = nav.vibrate_with_duration(ms);
     }
 }

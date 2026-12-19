@@ -61,3 +61,61 @@ footer { padding: 6px 12px 10px; color: #4f5f71; font-size: 10px; text-align: ce
 .help code { color: var(--text); }
 .small { font-size: 12px; }
 .alert { background: #2b1a1a; border: 1px solid var(--bad); color: #ffd6d6 !important; padding: 10px; border-radius: 10px; font-size: 13px; }
+
+/* Quick controls */
+body { -webkit-touch-callout: none; }
+.mission { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 12px;
+  background: #0f1d2a; border-bottom: 1px solid var(--edge); cursor: pointer; }
+.mission.none { cursor: default; }
+.m-main { flex: 1 1 200px; font-weight: 700; color: var(--text); }
+.mission.none .m-main { color: var(--dim); font-weight: 600; font-size: 13px; }
+.m-prog, .m-time { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--lit); }
+.m-time { color: var(--warn); }
+.m-more { flex-basis: 100%; color: var(--dim); font-size: 13px; }
+.m-more b { color: var(--text); }
+.glas { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--lit);
+  background: rgba(54,197,255,.12); color: var(--lit); font-weight: 800; letter-spacing: .03em; }
+.glas:disabled { opacity: .35; }
+
+.power { margin-bottom: 10px; }
+.switches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.switch { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-items: center;
+  gap: 6px 10px; min-height: 76px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--edge);
+  background: linear-gradient(#18222e, #111821); color: var(--text); text-align: left; touch-action: manipulation; }
+.switch:disabled { opacity: .3; }
+.sw-label { font-weight: 800; font-size: 16px; }
+.sw-state { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--dim); }
+.sw-track { grid-row: span 2; width: 58px; height: 32px; border-radius: 999px; background: #2a3644; position: relative;
+  transition: background .15s; }
+.sw-knob { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #9fb0c2;
+  transition: transform .15s; }
+.switch.on { border-color: var(--ok); box-shadow: 0 0 12px rgba(61,220,132,.2); }
+.switch.on .sw-track { background: var(--ok); }
+.switch.on .sw-knob { transform: translateX(26px); background: #fff; }
+.switch.on .sw-state { color: var(--ok); }
+.switch.unk .sw-track { background: transparent; border: 1px dashed #3a4756; }
+.pw-lights { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pl { font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--edge); color: var(--dim); }
+.pl.on { border-color: rgba(61,220,132,.5); color: var(--ok); }
+
+.nudge { margin-bottom: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--edge);
+  background: linear-gradient(#18222e, #111821); }
+.nudge.disabled { opacity: .3; }
+.n-label { display: block; font-weight: 800; margin-bottom: 8px; }
+.n-row { display: flex; align-items: center; gap: 10px; }
+.n-end { width: 52px; height: 52px; border-radius: 12px; border: 1px solid var(--edge); background: var(--bg);
+  color: var(--text); font-size: 26px; font-weight: 800; touch-action: manipulation; }
+.n-end:active:not(:disabled) { box-shadow: inset 0 0 0 2px var(--lit); }
+.n-track { flex: 1; position: relative; height: 52px; border-radius: 999px; background: var(--bg);
+  border: 1px solid var(--edge); touch-action: none; display: flex; align-items: center; justify-content: center; }
+.n-hint { color: #3f5063; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.n-thumb { position: absolute; left: calc(50% - 22px); width: 44px; height: 44px; border-radius: 50%;
+  background: var(--lit); box-shadow: 0 0 14px rgba(54,197,255,.5); transition: transform .12s ease-out; }
+.n-track:active .n-thumb { transition: none; }
+
+.btn.pinned::after { content: "★"; position: absolute; top: 6px; left: 9px; font-size: 11px; color: var(--warn); }
+.btn.danger { border-color: rgba(255,93,93,.45); }
+.btn.danger .label { color: #ffb3b3; }
+.btn.arming { box-shadow: inset 0 0 0 2px var(--bad); animation: arm 1.2s linear forwards; }
+@keyframes arm { from { background: linear-gradient(#18222e, #111821); } to { background: #5a1f1f; } }
+.tip { color: #4f5f71; font-size: 11px; text-align: center; margin: 16px 0 4px; }

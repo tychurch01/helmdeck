@@ -2,7 +2,7 @@
 mod view;
 mod ws;
 
-use helmdeck_shared::catalog::Tab;
+use helmdeck_shared::catalog::{Tab, NUDGES};
 use helmdeck_shared::protocol::{ActionInfo, ClientMsg, LinkStatus, ServerMsg, TriggerOutcome};
 use helmdeck_shared::state::ShipState;
 use leptos::prelude::*;
@@ -28,6 +28,11 @@ pub struct Ui {
     pub toast: RwSignal<Option<String>>,
     pub page: RwSignal<Page>,
     pub help: RwSignal<bool>,
+    /// Actions pinned to Home (stored on the phone).
+    pub pins: RwSignal<Vec<String>>,
+    /// Wall clock in ms, ticking once a second, for mission countdowns.
+    pub now: RwSignal<f64>,
+    pub mission_open: RwSignal<bool>,
 }
 
 impl Ui {
@@ -42,6 +47,21 @@ impl Ui {
             },
             Duration::from_millis(2200),
         );
+    }
+
+    /// Pin or unpin an action on Home.
+    pub fn toggle_pin(&self, action: &str) {
+        let mut pins = self.pins.get_untracked();
+        if let Some(i) = pins.iter().position(|p| p == action) {
+            pins.remove(i);
+            self.show_toast("Unpinned from Home".into());
+        } else {
+            pins.push(action.to_string());
+            self.show_toast("Pinned to Home".into());
+        }
+        ws::set_pins(&pins);
+        ws::buzz_ms(40);
+        self.pins.set(pins);
     }
 
     pub fn tap(&self, action: &str) {
@@ -79,9 +99,13 @@ fn App() -> impl IntoView {
         need_pair: RwSignal::new(false),
         pair_submitted: RwSignal::new(false),
         toast: RwSignal::new(None),
-        page: RwSignal::new(Page::Tab(Tab::Flight)),
+        page: RwSignal::new(Page::Tab(Tab::Home)),
         help: RwSignal::new(false),
+        pins: RwSignal::new(ws::pins()),
+        now: RwSignal::new(js_sys::Date::now()),
+        mission_open: RwSignal::new(false),
     };
+    set_interval(move || ui.now.set(js_sys::Date::now()), Duration::from_secs(1));
 
     // Per-connection: whether we already offered our stored token.
     let auth_tried = Rc::new(Cell::new(false));
@@ -113,8 +137,10 @@ fn App() -> impl IntoView {
         }
         ServerMsg::Actions { list } => ui.actions.set(list),
         ServerMsg::State { state } => ui.ship.set(state),
-        ServerMsg::Result { outcome, .. } => {
-            if outcome != TriggerOutcome::Ok {
+        ServerMsg::Result { action, outcome } => {
+            // Drag controls repeat on purpose; a skipped step there isn't worth a warning.
+            let nudge = NUDGES.iter().any(|n| n.up == action || n.down == action);
+            if outcome != TriggerOutcome::Ok && !(nudge && outcome == TriggerOutcome::RateLimited) {
                 ui.show_toast(describe(outcome).into());
             }
         }
