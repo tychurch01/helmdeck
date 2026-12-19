@@ -122,11 +122,13 @@ fn countdown(ends_at_ms: i64, now_ms: f64) -> String {
 
 /// Always-visible mission line under the header, with one tap to mobiGlas.
 fn mission_strip(ui: Ui) -> impl IntoView {
+    // Only rebuild when the mission itself changes, not on every 20 Hz ship update.
+    let mission = Memo::new(move |_| ui.ship.with(|s| s.mission.clone()));
     move || {
         if !in_game(ui) {
             return None;
         }
-        let mission = ui.ship.with(|s| s.mission.clone());
+        let mission = mission.get();
         let glas = view! {
             <button class="glas" disabled=move || !available(ui, "mobiglas") on:click=move |_| ui.tap("mobiglas")>
                 "mobiGlas"
@@ -143,7 +145,13 @@ fn mission_strip(ui: Ui) -> impl IntoView {
             Some(m) => {
                 let timer = m.ends_at_ms.map(|t| view! { <span class="m-time">{move || countdown(t, ui.now.get())}</span> });
                 let progress = (m.total > 0).then(|| format!("{}/{}", m.done, m.total));
-                let objective = m.objective.clone().unwrap_or_else(|| m.title.clone());
+                // The game sometimes leaves a parameter blank ("Hostiles Remaining: "); drop the dangling colon.
+                let objective = m
+                    .objective
+                    .as_deref()
+                    .map(|o| o.trim_end_matches([':', ' ']).to_string())
+                    .filter(|o| !o.is_empty())
+                    .unwrap_or_else(|| m.title.clone());
                 let (title, giver) = (m.title.clone(), m.giver.clone());
                 view! {
                     <div class="mission" on:click=move |_| ui.mission_open.update(|o| *o = !*o)>
@@ -260,6 +268,7 @@ fn catalog_button(ui: Ui, b: &'static ButtonDef, hide_unavailable: bool) -> impl
 
 /// Big on/off switches for the four power groups the game lets us set, plus read-only lights.
 fn power_panel(ui: Ui) -> impl IntoView {
+    let power = Memo::new(move |_| ui.ship.with(|s| s.power.clone()));
     let switch = move |p: &'static PowerSwitch| {
         let lit = move || ui.ship.with(|s| p.indicator.lit(s));
         let can = move || available(ui, p.on) || available(ui, p.off);
@@ -279,7 +288,7 @@ fn power_panel(ui: Ui) -> impl IntoView {
         }
     };
     let lights = move || {
-        ui.ship.with(|s| s.power.clone()).map(|p| {
+        power.get().map(|p| {
             let items = [
                 ("Coolers", p.coolers),
                 ("Life support", p.life_support),
@@ -378,6 +387,9 @@ fn pinned_button(ui: Ui, action: String) -> AnyView {
 }
 
 fn home_page(ui: Ui) -> impl IntoView {
+    // Sections depend on seat, mode and landing state; speed and altitude change many times a
+    // second, and rebuilding on each would cut off a drag or long-press mid-gesture.
+    let sections = Memo::new(move |_| ui.ship.with(home));
     move || {
         if !in_game(ui) || ui.actions.with(|a| a.is_empty()) {
             return view! { <p class="empty">"Waiting for the game… controls appear here once you're in."</p> }.into_any();
@@ -389,7 +401,7 @@ fn home_page(ui: Ui) -> impl IntoView {
                 <div class="grid">{pins.into_iter().map(|a| pinned_button(ui, a)).collect_view()}</div>
             }
         });
-        let sections = ui.ship.with(home);
+        let sections = sections.get();
         let body = sections
             .into_iter()
             .filter(|sec| {

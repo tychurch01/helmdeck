@@ -34,3 +34,14 @@ Final: minor (deferred): M9 bad --port / --config values silently ignored
 Final: minor (deferred): M10 .cargo/config.toml hard-codes a per-user temp target-dir
 Final: minor (deferred): M11 README support contact placeholder; no 18+ notice in the UI
 Final: minor (deferred): M12 plain HTTP on LAN (disclosed in README)
+
+## Quick controls (branch feat/quick-controls, 2026-12-19)
+Task 1: complete — seat, operator mode, tracked mission (Mapper keeps details per revision); tests map 7/7.
+Task 2: complete — catalog Home logic, power switches, nudges, Mining/Salvage tabs, danger hold; tests home 10/10.
+Task 3: complete — phone Home, mission strip + mobiGlas, switches, drag controls, pinning, hold-to-confirm.
+Task 4: complete — workspace 44/44, clippy host + wasm clean; mock checked in browser (switch sends set_on/off, drag 4 steps/1.2 s all Ok, long-press pins without tapping, Self Destruct only on 1.2 s hold, countdown ticks); live game read-only check: on-foot Home + real tracked bounty shown.
+Ruling: old test asserted every action starts with v_ — live game has mobiglas, visor_wipe, toggleEquipHelmet, tractor_beam_* — relaxed to "no spaces" — cost if wrong: none.
+Ruling: unknown-action link test used v_self_destruct, now a real catalog action — switched to a made-up id — cost if wrong: none.
+Ruling: Missions cannot be accepted/selected from outside the game (no such action) — one-tap mobiGlas on the mission strip instead — cost if wrong: user expectation; noted in reply.
+Final: self-review (no subagent requested). Found and fixed: Home/mission/power rebuilt on every 20 Hz ship update, which would cut off drags and long-presses in flight — now Memo-gated; verified the drag control keeps its DOM node across updates.
+Final: minor (deferred): objective text with a blank game parameter ("Hostiles Remaining: ") shown without the number — trimmed colon only.

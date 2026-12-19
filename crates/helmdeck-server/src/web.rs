@@ -157,7 +157,7 @@ async fn serve_paired(
     let v = actions.borrow_and_update().clone();
     let _ = out.send(ServerMsg::Actions { list: v }).await;
     let v = state.borrow_and_update().clone();
-    let _ = out.send(ServerMsg::State { state: v }).await;
+    let _ = out.send(ServerMsg::State { state: Box::new(v) }).await;
     let mut tick = tokio::time::interval(STATE_INTERVAL);
 
     loop {
@@ -187,7 +187,7 @@ async fn serve_paired(
             _ = tick.tick() => {
                 if state.has_changed().unwrap_or(false) {
                     let v = state.borrow_and_update().clone();
-                    let _ = out.send(ServerMsg::State { state: v }).await;
+                    let _ = out.send(ServerMsg::State { state: Box::new(v) }).await;
                 }
             }
         }

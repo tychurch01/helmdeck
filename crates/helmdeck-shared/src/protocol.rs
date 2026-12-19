@@ -47,6 +47,6 @@ pub enum ServerMsg {
     Paired { token: String },
     Link { status: LinkStatus },
     Actions { list: Vec<ActionInfo> },
-    State { state: ShipState },
+    State { state: Box<ShipState> },
     Result { action: String, outcome: TriggerOutcome },
 }

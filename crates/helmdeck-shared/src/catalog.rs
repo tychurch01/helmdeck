@@ -95,7 +95,7 @@ impl Indicator {
     }
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ButtonDef {
     pub action: &'static str,
     pub label: &'static str,
@@ -221,7 +221,7 @@ pub static POWER: [PowerSwitch; 4] = [
 ];
 
 /// A spring-back drag control that sends one down/up step at a time.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Nudge {
     pub label: &'static str,
     pub down: &'static str,
@@ -241,7 +241,7 @@ pub static NUDGES: [Nudge; 4] = [
     Nudge { label: "Beam spacing", down: "v_salvage_decrease_beam_spacing", up: "v_salvage_increase_beam_spacing", tab: T::Salvage },
 ];
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Item {
     Button(&'static ButtonDef),
     Nudge(&'static Nudge),
@@ -249,7 +249,7 @@ pub enum Item {
     Power,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Section {
     pub title: &'static str,
     pub items: Vec<Item>,

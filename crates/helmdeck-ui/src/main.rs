@@ -136,7 +136,7 @@ fn App() -> impl IntoView {
             ui.link.set(Some(status));
         }
         ServerMsg::Actions { list } => ui.actions.set(list),
-        ServerMsg::State { state } => ui.ship.set(state),
+        ServerMsg::State { state } => ui.ship.set(*state),
         ServerMsg::Result { action, outcome } => {
             // Drag controls repeat on purpose; a skipped step there isn't worth a warning.
             let nudge = NUDGES.iter().any(|n| n.up == action || n.down == action);

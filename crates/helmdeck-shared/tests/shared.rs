@@ -27,9 +27,9 @@ fn client_msg_json_shape() {
 #[test]
 fn server_state_roundtrip() {
     let s = ShipState { ship_name: "Test Ship".into(), speed_ms: 12.5, gear: Some(Deploy::Deployed), ..Default::default() };
-    let m = ServerMsg::State { state: s.clone() };
+    let m = ServerMsg::State { state: Box::new(s.clone()) };
     let back: ServerMsg = serde_json::from_str(&serde_json::to_string(&m).unwrap()).unwrap();
-    assert_eq!(back, ServerMsg::State { state: s });
+    assert_eq!(back, ServerMsg::State { state: Box::new(s) });
 }
 
 #[test]
